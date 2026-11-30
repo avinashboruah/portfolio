@@ -1,7 +1,6 @@
 import React, { useContext } from 'react'
-import { FaGithub } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { FiSun } from "react-icons/fi";
-import { FaXTwitter } from "react-icons/fa6"
 import { DarkThemeContext } from '../context/DarkThemeContext';
 import { FaMoon } from "react-icons/fa";
 import { useSound } from '../context/SoundContext';
@@ -21,8 +20,8 @@ function Navbar() {
   }
 
   return (
-    <div className='flex py-3 justify-center text-[#172121] dark:text-[#E5D0CC]'>
-      <div className='flex px-2 fixed max-w-[340px] md:max-w-4xl w-full justify-between bg-[#E5D0CC]/85 dark:bg-[#444554]/80 backdrop-blur-lg rounded-sm items-center shadow-lg py-1  '>
+    <nav className='fixed top-0 left-0 right-0 z-50 flex py-3 justify-center px-4 pointer-events-none text-[#172121] dark:text-[#E5D0CC]'>
+      <div className='flex px-2 max-w-[340px] md:max-w-4xl w-full justify-between bg-[#E5D0CC]/85 dark:bg-[#444554]/80 backdrop-blur-lg rounded-sm items-center shadow-lg py-1 pointer-events-auto'>
         <div>
           <img src='/profilePic.jpeg' className='h-[29px] w-[29px] rounded-full' alt='Avinash Boruah' />
         </div>
@@ -48,6 +47,16 @@ function Navbar() {
             <FaGithub size={20} />
           </a>
           <a
+            href='https://www.linkedin.com/in/avinash-boruah-7a4380250/'
+            target='_blank'
+            rel='noopener noreferrer'
+            onClick={() => playSFX('open')}
+            className='cursor-pointer hover:opacity-80 transition-opacity'
+            title='LinkedIn profile'
+          >
+            <FaLinkedin size={20} />
+          </a>
+          <a
             href='https://x.com/avinash_boruah'
             target='_blank'
             rel='noopener noreferrer'
@@ -60,7 +69,7 @@ function Navbar() {
         </div>
 
       </div>
-    </div>
+    </nav>
   )
 }
 

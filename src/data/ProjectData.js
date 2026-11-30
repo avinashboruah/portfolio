@@ -1,11 +1,11 @@
 export const currentProject = {
     name: "Poiesis",
-    tagline: "High-Performance Conversational Voice Platform",
+    tagline: "Local-First, Voice-First Personal AI Execution Layer",
     status: "In Active Development",
-    description: "Poiesis is a high-performance conversational voice platform built for seamless, human-speed interaction. While traditional voice assistants stutter behind 2-to-4-second round trips and robotic chimes, Poiesis provides sub-second conversational turn-taking, natural vocal acoustics, and hands-free speakerphone operation.",
-    tech: ["WebSockets", "Web Audio API", "Voice AI", "LLMs", "Real-Time Streaming", "Python", "React"],
-    github: "https://github.com/avinashboruah/Poiesis",
-    live: "/not-available"
+    description: "A local-first, voice-first personal execution layer that turns spoken thoughts into deterministic actions without breaking workflow. Powered by sub-second voice interaction, fast System-1 routing, and an autonomous multi-agent hierarchy.",
+    tech: ["Silero VAD", "WebSockets", "Fast Intent Routing", "Multi-Agent Loop", "Local SQLite", "Python", "React"],
+    github: "https://github.com/axioluma/poiesis-ai.git",
+    progressPath: "/poiesis"
 };
 
 export const ProjectName = [

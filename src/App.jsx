@@ -7,6 +7,7 @@ import { DarkThemeContext } from './context/DarkThemeContext.js'
 import { SoundProvider } from './context/SoundProvider.jsx'
 import { Routes, Route } from 'react-router-dom'
 import NotAvailable from './components/NotAvailable';
+import PoiesisProgress from './components/PoiesisProgress';
 
 
 function App() {
@@ -24,6 +25,8 @@ function App() {
             <Routes>
               {/* Main page */}
               <Route path="/" element={<Landing />} />
+              {/* Poiesis project deep dive & roadmap */}
+              <Route path="/poiesis" element={<PoiesisProgress />} />
               {/* not available page */}
               <Route path="/not-available" element={<NotAvailable />} />
             </Routes>

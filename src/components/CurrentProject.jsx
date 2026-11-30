@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FaGithub } from 'react-icons/fa6';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 import { currentProject } from '../data/ProjectData';
 import { useSound } from '../context/SoundContext';
 
@@ -31,16 +31,27 @@ function CurrentProject() {
               <span>{currentProject.status}</span>
             </div>
 
-            <span className='text-xs font-mono text-[#172121]/60 dark:text-[#E5D0CC]/60'>
-              Featured Build
-            </span>
+            <Link
+              to={currentProject.progressPath || '/poiesis'}
+              onClick={() => playSFX('select')}
+              className='text-xs font-mono text-[#0F766E] dark:text-[#2DD4BF] hover:underline flex items-center gap-1 cursor-pointer'
+            >
+              <span>Explore Architecture & Progress</span>
+              <FiArrowRight size={13} />
+            </Link>
           </div>
 
           {/* Project Title & Tagline */}
           <div className='space-y-1 mb-3'>
-            <h2 className='text-xl sm:text-2xl font-bold font-press text-[#172121] dark:text-[#E5D0CC]'>
-              {currentProject.name}
-            </h2>
+            <Link
+              to={currentProject.progressPath || '/poiesis'}
+              onClick={() => playSFX('select')}
+              className='group inline-block cursor-pointer'
+            >
+              <h2 className='text-xl sm:text-2xl font-bold font-press text-[#172121] dark:text-[#E5D0CC] group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF] transition-colors'>
+                {currentProject.name}
+              </h2>
+            </Link>
             <p className='text-xs sm:text-sm font-semibold text-[#0F766E] dark:text-[#2DD4BF]'>
               {currentProject.tagline}
             </p>
@@ -67,37 +78,24 @@ function CurrentProject() {
 
           {/* Action Buttons */}
           <div className='flex items-center gap-3 pt-2 flex-wrap'>
-            {currentProject.live.startsWith('/') ? (
-              <Link
-                to={currentProject.live}
-                onClick={() => playSFX('open')}
-                className='inline-flex items-center gap-2 px-4 py-2 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all hover:scale-105 font-semibold text-xs sm:text-sm cursor-pointer'
-              >
-                <FiArrowUpRight size={16} />
-                Live Demo
-              </Link>
-            ) : (
-              <a
-                href={currentProject.live}
-                target='_blank'
-                rel='noopener noreferrer'
-                onClick={() => playSFX('open')}
-                className='inline-flex items-center gap-2 px-4 py-2 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all hover:scale-105 font-semibold text-xs sm:text-sm cursor-pointer'
-              >
-                <FiArrowUpRight size={16} />
-                Live Demo
-              </a>
-            )}
+            <Link
+              to={currentProject.progressPath || '/poiesis'}
+              onClick={() => playSFX('select')}
+              className='inline-flex items-center gap-2 px-5 py-2.5 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all hover:scale-105 font-semibold text-xs sm:text-sm cursor-pointer shadow-sm'
+            >
+              <span>View Progress & Roadmap</span>
+              <FiArrowRight size={16} />
+            </Link>
 
             <a
               href={currentProject.github}
               target='_blank'
               rel='noopener noreferrer'
               onClick={() => playSFX('open')}
-              className='inline-flex items-center gap-2 px-4 py-2 border border-[#BFACB5] dark:border-[#BFACB5] text-[#172121] dark:text-[#E5D0CC] rounded hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-all hover:scale-105 font-semibold text-xs sm:text-sm cursor-pointer'
+              className='inline-flex items-center gap-2 px-5 py-2.5 border border-[#BFACB5] dark:border-[#BFACB5] text-[#172121] dark:text-[#E5D0CC] rounded hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-all hover:scale-105 font-semibold text-xs sm:text-sm cursor-pointer shadow-sm'
             >
-              <FaGithub size={16} />
-              GitHub Repo
+              <FaGithub size={18} />
+              GitHub Repository
             </a>
           </div>
         </div>

@@ -45,7 +45,7 @@ function Greetings() {
     }
 
     return (
-        <div className='flex flex-col mx-auto max-w-4xl py-10 text-center mt-2 space-y-3 text-[#172121] dark:text-[#E5D0CC]'>
+        <div className='flex flex-col mx-auto max-w-4xl pt-24 pb-10 sm:pt-16 sm:pb-10 text-center space-y-3 text-[#172121] dark:text-[#E5D0CC]'>
             <div className='font-press font-bold text-sm'>
                 <h1>Hi, I'm Avinash Boruah</h1>
             </div>
