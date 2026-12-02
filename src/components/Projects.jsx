@@ -1,5 +1,6 @@
 import ProjectCard from './ProjectCard'
 import ProjectCardSkeleton from './ProjectCardSkeleton'
+import CarouselWrapper from './CarouselWrapper'
 import { ProjectName } from '../data/ProjectData'
 import { fetchAllProjects } from '../utils/fetchGitHubprojects'
 import { useState, useEffect } from 'react'
@@ -31,17 +32,14 @@ function Projects() {
   if (loading) {
     return (
       <div className='w-full flex flex-col gap-y-4'>
-        <div className='mx-auto'>
-          <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF]'>PROJECTS</h1>
+        <div className='mx-auto px-4'>
+          <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>PROJECTS</h1>
         </div>
-        <div className='w-full max-w-5xl mx-auto px-4'>
-          <div className='flex gap-4 overflow-x-auto py-4 px-2 horizontal-scroll'>
-            <ProjectCardSkeleton />
-            <ProjectCardSkeleton />
-            <ProjectCardSkeleton />
-            <ProjectCardSkeleton />
-          </div>
-        </div>
+        <CarouselWrapper itemCount={3} label='projects'>
+          <ProjectCardSkeleton />
+          <ProjectCardSkeleton />
+          <ProjectCardSkeleton />
+        </CarouselWrapper>
       </div>
     )
   }
@@ -50,10 +48,10 @@ function Projects() {
   if (error) {
     return (
       <div className='w-full flex flex-col gap-y-4'>
-        <div className='mx-auto'>
-          <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF]'>PROJECTS</h1>
+        <div className='mx-auto px-4'>
+          <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>PROJECTS</h1>
         </div>
-        <div className='mx-auto text-[#7F7B82] dark:text-[#BFACB5]'>
+        <div className='mx-auto px-4 text-center text-sm text-[#7F7B82] dark:text-[#BFACB5]'>
           Error loading projects: {error}
         </div>
       </div>
@@ -62,23 +60,21 @@ function Projects() {
 
   return (
     <div className='w-full flex flex-col gap-y-4'>
-      <div className='mx-auto'>
-        <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF]'>PROJECTS</h1>
+      <div className='mx-auto px-4'>
+        <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>PROJECTS</h1>
       </div>
-      <div className='w-full max-w-5xl mx-auto px-4'>
-        <div className='flex gap-4 overflow-x-auto py-4 px-2 horizontal-scroll scroll-smooth'>
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              projectName={project.projectName}
-              description={project.description}
-              link={project.link}
-              github={project.github}
-              tech={project.tech}
-            />
-          ))}
-        </div>
-      </div>
+      <CarouselWrapper itemCount={projects.length} label='projects'>
+        {projects.map((project) => (
+          <ProjectCard
+            key={project.id}
+            projectName={project.projectName}
+            description={project.description}
+            link={project.link}
+            github={project.github}
+            tech={project.tech}
+          />
+        ))}
+      </CarouselWrapper>
     </div>
   )
 }

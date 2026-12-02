@@ -19,7 +19,7 @@ function App() {
   return (
     <DarkThemeContext.Provider value={contextValue}>
       <SoundProvider>
-        <div className={`min-h-screen ${isDark}`}>
+        <div className={`min-h-screen overflow-x-hidden ${isDark}`}>
           <VantaBackground />
           <div className="relative z-10">
             <Routes>

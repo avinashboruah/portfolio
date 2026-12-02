@@ -12,15 +12,15 @@ function CurrentProject() {
   return (
     <section className='w-full flex flex-col gap-y-4 my-8'>
       {/* Section Header */}
-      <div className='mx-auto'>
-        <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center'>
+      <div className='mx-auto px-4'>
+        <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>
           CURRENT PROJECT
         </h1>
       </div>
 
       {/* Spotlight Card */}
       <div className='w-full max-w-4xl mx-auto px-4'>
-        <div className='border border-[#BFACB5] dark:border-[#BFACB5]/40 rounded-sm p-6 sm:p-8 bg-[#E5D0CC]/20 dark:bg-[#444554]/30 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-md'>
+        <div className='border border-[#BFACB5] dark:border-[#BFACB5]/40 rounded-sm p-4 sm:p-8 bg-[#E5D0CC]/20 dark:bg-[#444554]/30 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-md'>
           {/* Header Row: Status Badge */}
           <div className='flex items-center justify-between gap-3 mb-4 flex-wrap'>
             <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#0F766E]/10 dark:bg-[#2DD4BF]/15 text-[#0F766E] dark:text-[#2DD4BF] border border-[#0F766E]/30 dark:border-[#2DD4BF]/40'>
@@ -69,7 +69,7 @@ function CurrentProject() {
                 key={index}
                 type='button'
                 onClick={() => playSFX('press')}
-                className='border border-[#BFACB5] dark:border-[#BFACB5]/40 h-[26px] px-2.5 text-xs rounded hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] text-[#172121] dark:text-[#E5D0CC] transition-colors cursor-default'
+                className='border border-[#BFACB5] dark:border-[#BFACB5]/40 py-1 px-2.5 text-xs rounded whitespace-nowrap hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] text-[#172121] dark:text-[#E5D0CC] transition-colors cursor-default'
               >
                 {techItem}
               </button>
@@ -77,11 +77,11 @@ function CurrentProject() {
           </div>
 
           {/* Action Buttons */}
-          <div className='flex items-center gap-3 pt-2 flex-wrap'>
+          <div className='flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2'>
             <Link
               to={currentProject.progressPath || '/poiesis'}
               onClick={() => playSFX('select')}
-              className='inline-flex items-center gap-2 px-5 py-2.5 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all hover:scale-105 font-semibold text-xs sm:text-sm cursor-pointer shadow-sm'
+              className='inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all sm:hover:scale-105 active:scale-95 font-semibold text-xs sm:text-sm cursor-pointer shadow-sm'
             >
               <span>View Progress & Roadmap</span>
               <FiArrowRight size={16} />
@@ -92,7 +92,7 @@ function CurrentProject() {
               target='_blank'
               rel='noopener noreferrer'
               onClick={() => playSFX('open')}
-              className='inline-flex items-center gap-2 px-5 py-2.5 border border-[#BFACB5] dark:border-[#BFACB5] text-[#172121] dark:text-[#E5D0CC] rounded hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-all hover:scale-105 font-semibold text-xs sm:text-sm cursor-pointer shadow-sm'
+              className='inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-[#BFACB5] dark:border-[#BFACB5] text-[#172121] dark:text-[#E5D0CC] rounded hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-all sm:hover:scale-105 active:scale-95 font-semibold text-xs sm:text-sm cursor-pointer shadow-sm'
             >
               <FaGithub size={18} />
               GitHub Repository

@@ -148,13 +148,13 @@ function PoiesisProgress() {
   return (
     <div className='min-h-screen py-8 px-4 max-w-4xl mx-auto text-[#172121] dark:text-[#E5D0CC]'>
       {/* Top Navigation */}
-      <div className='flex items-center justify-between pb-8 border-b border-[#BFACB5]/30'>
+      <div className='flex items-center justify-between pb-6 sm:pb-8 border-b border-[#BFACB5]/30 gap-3'>
         <Link
           to='/'
           onClick={() => playSFX('toggle-off')}
-          className='inline-flex items-center gap-2 text-xs sm:text-sm font-semibold hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer'
+          className='inline-flex items-center gap-2 py-2 pr-2 text-xs sm:text-sm font-semibold hover:text-[#0F766E] dark:hover:text-[#2DD4BF] active:scale-95 transition-all cursor-pointer'
         >
-          <FiArrowLeft size={16} />
+          <FiArrowLeft size={16} className='shrink-0' />
           <span>Back to Portfolio</span>
         </Link>
 
@@ -163,7 +163,7 @@ function PoiesisProgress() {
           target='_blank'
           rel='noopener noreferrer'
           onClick={() => playSFX('open')}
-          className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded text-xs font-semibold border border-[#BFACB5] dark:border-[#BFACB5]/40 hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-all cursor-pointer'
+          className='inline-flex items-center gap-2 px-3.5 py-2 rounded text-xs font-semibold border border-[#BFACB5] dark:border-[#BFACB5]/40 hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] active:scale-95 transition-all cursor-pointer shrink-0'
         >
           <FaGithub size={14} />
           <span>Repository</span>
@@ -171,7 +171,7 @@ function PoiesisProgress() {
       </div>
 
       {/* Hero Section */}
-      <div className='py-10 space-y-4 text-center sm:text-left'>
+      <div className='py-8 sm:py-10 space-y-4 text-center sm:text-left'>
         <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#0F766E]/10 dark:bg-[#2DD4BF]/15 text-[#0F766E] dark:text-[#2DD4BF] border border-[#0F766E]/30 dark:border-[#2DD4BF]/40'>
           <span className='relative flex h-2 w-2'>
             <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0F766E] dark:bg-[#2DD4BF] opacity-75'></span>
@@ -180,7 +180,7 @@ function PoiesisProgress() {
           <span>{currentProject.status}</span>
         </div>
 
-        <h1 className='text-3xl sm:text-4xl font-bold font-press text-[#172121] dark:text-[#E5D0CC]'>
+        <h1 className='text-2xl sm:text-4xl font-bold font-press text-[#172121] dark:text-[#E5D0CC]'>
           {currentProject.name}
         </h1>
 
@@ -251,10 +251,10 @@ function PoiesisProgress() {
           {roadmapSections.map((sec, idx) => (
             <div
               key={idx}
-              className='p-6 rounded-sm border border-[#BFACB5] dark:border-[#BFACB5]/40 bg-[#E5D0CC]/20 dark:bg-[#444554]/30 space-y-4'
+              className='p-4 sm:p-6 rounded-sm border border-[#BFACB5] dark:border-[#BFACB5]/40 bg-[#E5D0CC]/20 dark:bg-[#444554]/30 space-y-4'
             >
               <div className='flex items-center justify-between gap-3 flex-wrap border-b border-[#BFACB5]/30 pb-3'>
-                <h3 className='font-bold text-sm sm:text-base font-press'>{sec.stage}</h3>
+                <h3 className='font-bold text-xs sm:text-base font-press leading-relaxed'>{sec.stage}</h3>
                 <span
                   className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${sec.badgeClass}`}
                 >
@@ -300,15 +300,15 @@ function PoiesisProgress() {
 
       {/* Non-Negotiable Boundaries */}
       <div className='py-6 space-y-4'>
-        <h2 className='text-base sm:text-lg font-bold font-press text-[#0F766E] dark:text-[#2DD4BF] flex items-center gap-2'>
-          <FiLayers size={18} />
+        <h2 className='text-sm sm:text-lg font-bold font-press text-[#0F766E] dark:text-[#2DD4BF] flex items-start sm:items-center gap-2 leading-relaxed'>
+          <FiLayers size={18} className='shrink-0 mt-0.5 sm:mt-0' />
           <span>NON-NEGOTIABLE ARCHITECTURAL BOUNDARIES</span>
         </h2>
 
-        <div className='p-6 rounded-sm border border-[#BFACB5] dark:border-[#BFACB5]/40 bg-[#E5D0CC]/15 dark:bg-[#444554]/30 space-y-3'>
+        <div className='p-4 sm:p-6 rounded-sm border border-[#BFACB5] dark:border-[#BFACB5]/40 bg-[#E5D0CC]/15 dark:bg-[#444554]/30 space-y-3'>
           {nonNegotiables.map((rule, idx) => (
             <div key={idx} className='flex items-start gap-3 text-xs sm:text-sm'>
-              <span className='font-mono text-[#0F766E] dark:text-[#2DD4BF] font-bold'>0{idx + 1}.</span>
+              <span className='font-mono text-[#0F766E] dark:text-[#2DD4BF] font-bold shrink-0'>0{idx + 1}.</span>
               <p className='text-[#172121]/80 dark:text-[#E5D0CC]/80 leading-relaxed'>{rule}</p>
             </div>
           ))}
@@ -316,13 +316,13 @@ function PoiesisProgress() {
       </div>
 
       {/* Bottom CTA */}
-      <div className='py-10 border-t border-[#BFACB5]/30 flex flex-col sm:flex-row items-center justify-between gap-4'>
+      <div className='py-8 sm:py-10 border-t border-[#BFACB5]/30 flex flex-col sm:flex-row items-center justify-between gap-4'>
         <Link
           to='/'
           onClick={() => playSFX('toggle-off')}
-          className='inline-flex items-center gap-2 text-xs sm:text-sm font-semibold hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer'
+          className='inline-flex items-center gap-2 py-2 text-xs sm:text-sm font-semibold hover:text-[#0F766E] dark:hover:text-[#2DD4BF] active:scale-95 transition-all cursor-pointer'
         >
-          <FiArrowLeft size={16} />
+          <FiArrowLeft size={16} className='shrink-0' />
           <span>Back to Portfolio</span>
         </Link>
 
@@ -331,7 +331,7 @@ function PoiesisProgress() {
           target='_blank'
           rel='noopener noreferrer'
           onClick={() => playSFX('open')}
-          className='inline-flex items-center gap-2 px-5 py-2.5 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all hover:scale-105 font-semibold text-xs sm:text-sm cursor-pointer shadow-sm'
+          className='inline-flex items-center justify-center w-full sm:w-auto gap-2 px-5 py-2.5 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all sm:hover:scale-105 active:scale-95 font-semibold text-xs sm:text-sm cursor-pointer shadow-sm'
         >
           <FaGithub size={16} />
           <span>View on GitHub</span>

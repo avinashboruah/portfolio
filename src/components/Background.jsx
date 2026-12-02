@@ -14,11 +14,12 @@ function VantaBackground() {
 
         // Only create effect if it doesn't exist
         if (!vantaEffect.current) {
+            const isMobile = window.innerWidth < 768
             vantaEffect.current = NET({
                 el: vantaRef.current,
                 THREE: THREE,
-                mouseControls: true,
-                touchControls: true,
+                mouseControls: !isMobile,
+                touchControls: false,
                 gyroControls: false,
                 minHeight: 200.00,
                 minWidth: 200.00,
@@ -26,10 +27,10 @@ function VantaBackground() {
                 scaleMobile: 1.00,
                 color: isDark === 'dark' ? 0xBFACB5 : 0x7F7B82,  // Lilac Ash (dark) / Rosy Granite (light)
                 backgroundColor: isDark === 'dark' ? 0x172121 : 0xE5D0CC,  // Carbon Black (dark) / Almond Silk (light)
-                points: 8.00,
+                points: isMobile ? 5.00 : 8.00,
                 maxDistance: 0.00,
                 vertexColors: false,
-                spacing: 19.00
+                spacing: isMobile ? 22.00 : 19.00
             })
         }
 
