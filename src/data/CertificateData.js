@@ -1,3 +1,4 @@
+import galvinusCert from "../assets/certificates/Galvinus.png";
 import aiInternCert from "../assets/certificates/ai-intern.jpg";
 import oraclecert from "../assets/certificates/Oracle.png";
 import genAiCert from "../assets/certificates/gen ai of softeware developers.jpeg";
@@ -9,6 +10,13 @@ import figmaCert from "../assets/certificates/figma.png";
 import PythonCert from "../assets/certificates/Python.png";
 
 export const CertificateData = [
+    {
+        id: 10,
+        Title: "Galvinus Internship",
+        Image: galvinusCert,
+        description: "Completed a 3-month Software Development internship at Galvinus India Private Limited (March–June 2026), building and shipping production software features.",
+        link: "",
+    },
     {   
         id: 1,
         Title: "AI Internship Certificate",

@@ -1,17 +1,20 @@
-import { GitHUB_UserName, ProjectDescriptions } from "../data/ProjectData";
+import { GitHUB_UserName, ProjectDescriptions, ProjectFallbacks, ProjectMedia } from "../data/ProjectData";
 
 const GITHUB_USERNAME = GitHUB_UserName || "avinashboruah";
 
-const CACHE_KEY_PREFIX = "gh_project_v2_"; // v2 clears the old 12-hour stale cache
+const CACHE_KEY_PREFIX = "gh_project_v3_"; // v3 refreshes metadata and fallback enrichment
 const CACHE_TTL_MS = 1000 * 60 * 10; // 10 minutes cache instead of 12 hours
 
 export async function fetchGitHubProject(repoName) {
-  const cacheKey = `${CACHE_KEY_PREFIX}${GITHUB_USERNAME}_${repoName.toLowerCase()}`;
+  const normalizedName = repoName.toLowerCase();
+  const cacheKey = `${CACHE_KEY_PREFIX}${GITHUB_USERNAME}_${normalizedName}`;
 
-  // Check if a local override exists in ProjectData.js
+  // Check if a local override or media exists in ProjectData.js
   const customDesc =
     ProjectDescriptions?.[repoName] ||
-    ProjectDescriptions?.[repoName.toLowerCase()];
+    ProjectDescriptions?.[normalizedName];
+  const fallback = ProjectFallbacks?.[normalizedName];
+  const media = ProjectMedia?.[repoName] || ProjectMedia?.[normalizedName] || null;
 
   // 1. Check local storage cache first
   let cachedData = null;
@@ -21,12 +24,14 @@ export async function fetchGitHubProject(repoName) {
       if (cachedItem) {
         const parsed = JSON.parse(cachedItem);
         cachedData = parsed.data;
-        // If cache is fresh, return it immediately (with local description override if present)
+        // If cache is fresh, return it immediately (with local description override & media attached)
         if (Date.now() - parsed.timestamp < CACHE_TTL_MS) {
-          if (customDesc) {
-            return { ...cachedData, description: customDesc };
-          }
-          return cachedData;
+          return {
+            ...cachedData,
+            description: customDesc || cachedData.description || fallback?.description || "No description available",
+            tech: cachedData.tech?.length ? cachedData.tech : (fallback?.tech || []),
+            media,
+          };
         }
       }
     }
@@ -45,12 +50,13 @@ export async function fetchGitHubProject(repoName) {
       const project = {
         id: data.id,
         projectName: data.name,
-        description: customDesc || data.description || "No description available",
-        tech: data.topics || [], // GitHub topics as tech stack
+        description: customDesc || data.description || fallback?.description || "No description available",
+        tech: data.topics?.length ? data.topics : (fallback?.tech || []), // GitHub topics as tech stack
         link: data.homepage || `/not-available`,
         github: data.html_url,
         stars: data.stargazers_count,
         forks: data.forks_count,
+        media,
       };
 
       // Save to localStorage
@@ -78,22 +84,25 @@ export async function fetchGitHubProject(repoName) {
 
   // 3. If API failed (e.g. 403 rate-limited, offline), fallback to cached data if available
   if (cachedData) {
-    if (customDesc) {
-      return { ...cachedData, description: customDesc };
-    }
-    return cachedData;
+    return {
+      ...cachedData,
+      description: customDesc || cachedData.description || fallback?.description || "View repository on GitHub.",
+      tech: cachedData.tech?.length ? cachedData.tech : (fallback?.tech || []),
+      media,
+    };
   }
 
   // 4. Graceful fallback so the project card always renders in the UI
   return {
     id: repoName,
     projectName: repoName,
-    description: customDesc || "View repository on GitHub.",
-    tech: [],
+    description: customDesc || fallback?.description || "View repository on GitHub.",
+    tech: fallback?.tech || [],
     link: `/not-available`,
     github: `https://github.com/${GITHUB_USERNAME}/${repoName}`,
     stars: 0,
     forks: 0,
+    media,
   };
 }
 

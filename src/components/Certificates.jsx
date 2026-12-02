@@ -4,20 +4,20 @@ import CarouselWrapper from './CarouselWrapper'
 import { CertificateData } from '../data/CertificateData'
 import { useState, useEffect } from 'react'
 
+let hasLoadedCertificates = false;
+
 function Certificates() {
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => !hasLoadedCertificates)
 
   useEffect(() => {
-    async function loadCertificates() {
-      try {
-        setLoading(true)
-        await new Promise((resolve) => setTimeout(resolve, 1500))
-      } finally {
-        setLoading(false)
-      }
-    }
+    if (hasLoadedCertificates) return;
 
-    loadCertificates()
+    const timer = setTimeout(() => {
+      hasLoadedCertificates = true;
+      setLoading(false);
+    }, 1000);
+
+    return () => clearTimeout(timer);
   }, [])
 
   // Loading state

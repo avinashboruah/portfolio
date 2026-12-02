@@ -29,45 +29,51 @@ function CarouselWrapper({ children, itemCount, label }) {
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
   };
 
+  const hasControls = canScrollLeft || canScrollRight;
+
+  const navButtonClass = (enabled) =>
+    `hidden sm:flex shrink-0 w-9 h-9 items-center justify-center rounded border border-[#BFACB5] dark:border-[#BFACB5]/40 transition-all ${
+      enabled
+        ? 'text-[#172121] dark:text-[#E5D0CC] hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] hover:border-[#0F766E]/60 dark:hover:border-[#2DD4BF]/50 active:scale-95 cursor-pointer'
+        : 'text-[#172121]/25 dark:text-[#E5D0CC]/25 cursor-not-allowed'
+    }`;
+
   return (
-    <div className='w-full max-w-[964px] mx-auto px-4'>
+    <div className='w-full max-w-7xl mx-auto flex items-center px-4 sm:px-6 gap-0 sm:gap-3'>
+      {hasControls ? (
+        <button
+          type='button'
+          onClick={() => scrollByPage(-1)}
+          disabled={!canScrollLeft}
+          aria-label={`Previous ${label}`}
+          className={navButtonClass(canScrollLeft)}
+        >
+          <FiChevronLeft size={18} />
+        </button>
+      ) : (
+        <div className='hidden sm:block shrink-0 w-9' aria-hidden='true' />
+      )}
+
       <div
         ref={scrollRef}
         onScroll={updateScrollButtons}
-        className='flex gap-4 overflow-x-auto py-4 horizontal-scroll scroll-smooth snap-x snap-mandatory'
+        className='flex-1 min-w-0 flex gap-4 overflow-x-auto py-4 horizontal-scroll scroll-smooth snap-x snap-mandatory'
       >
         {children}
       </div>
 
-      {(canScrollLeft || canScrollRight) && (
-        <div className='flex justify-end items-center gap-2 mt-1'>
-          <button
-            type='button'
-            onClick={() => scrollByPage(-1)}
-            disabled={!canScrollLeft}
-            aria-label={`Previous ${label}`}
-            className={`p-2 rounded border border-[#BFACB5] dark:border-[#BFACB5]/40 transition-all ${
-              canScrollLeft
-                ? 'text-[#172121] dark:text-[#E5D0CC] hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] active:scale-95 cursor-pointer'
-                : 'text-[#172121]/25 dark:text-[#E5D0CC]/25 cursor-not-allowed'
-            }`}
-          >
-            <FiChevronLeft size={16} />
-          </button>
-          <button
-            type='button'
-            onClick={() => scrollByPage(1)}
-            disabled={!canScrollRight}
-            aria-label={`Next ${label}`}
-            className={`p-2 rounded border border-[#BFACB5] dark:border-[#BFACB5]/40 transition-all ${
-              canScrollRight
-                ? 'text-[#172121] dark:text-[#E5D0CC] hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] active:scale-95 cursor-pointer'
-                : 'text-[#172121]/25 dark:text-[#E5D0CC]/25 cursor-not-allowed'
-            }`}
-          >
-            <FiChevronRight size={16} />
-          </button>
-        </div>
+      {hasControls ? (
+        <button
+          type='button'
+          onClick={() => scrollByPage(1)}
+          disabled={!canScrollRight}
+          aria-label={`Next ${label}`}
+          className={navButtonClass(canScrollRight)}
+        >
+          <FiChevronRight size={18} />
+        </button>
+      ) : (
+        <div className='hidden sm:block shrink-0 w-9' aria-hidden='true' />
       )}
     </div>
   );

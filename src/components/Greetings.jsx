@@ -45,14 +45,14 @@ function Greetings() {
     }
 
     return (
-        <div className='flex flex-col mx-auto max-w-4xl pt-24 pb-10 sm:pt-16 sm:pb-10 px-4 text-center space-y-3 text-[#172121] dark:text-[#E5D0CC]'>
-            <div className='font-press font-bold text-xs sm:text-sm'>
+        <div className='flex flex-col mx-auto w-full max-w-7xl py-2 px-4 sm:px-6 text-center space-y-3 text-[#172121] dark:text-[#E5D0CC]'>
+            <div className='font-press font-bold text-xs sm:text-base md:text-lg'>
                 <h1>Hi, I'm Avinash Boruah</h1>
             </div>
-            <div>
+            <div className='text-sm sm:text-base font-medium'>
                 <h1>{`{ ${currentResume.role} }`}</h1>
             </div>
-            <div className='font-semibold max-w-xs mx-auto md:max-w-xl text-sm'>
+            <div className='font-semibold max-w-xs sm:max-w-2xl mx-auto text-sm sm:text-base'>
                 <p>A curious software developer ... exploring full-stack development and AI, learning as I build</p>
             </div>
 
@@ -84,21 +84,23 @@ function Greetings() {
                 </div>
 
                 {/* Resume Action Buttons */}
-                <div className='flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-none sm:w-auto mx-auto'>
+                <div className='grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-3 w-full max-w-xs sm:max-w-none sm:w-auto mx-auto'>
                     <button
                         onClick={() => handleViewResume(currentResume.path)}
-                        className='flex items-center justify-center gap-2 px-5 py-2.5 sm:py-2 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all duration-300 sm:hover:scale-105 active:scale-95 font-semibold text-sm cursor-pointer'
+                        className='flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 sm:py-2 bg-[#BFACB5] dark:bg-[#BFACB5] text-[#172121] rounded hover:bg-[#7F7B82] dark:hover:bg-[#7F7B82] transition-all duration-300 sm:hover:scale-105 active:scale-95 font-semibold text-xs sm:text-sm cursor-pointer'
                     >
-                        <FaEye size={16} />
-                        View Resume ({currentResume.label})
+                        <FaEye size={16} className='shrink-0' />
+                        <span className='sm:hidden'>View</span>
+                        <span className='hidden sm:inline'>View Resume ({currentResume.label})</span>
                     </button>
 
                     <button
                         onClick={() => handleDownloadResume(currentResume.path, currentResume.filename)}
-                        className='flex items-center justify-center gap-2 px-5 py-2.5 sm:py-2 border border-[#BFACB5] dark:border-[#BFACB5] text-[#172121] dark:text-[#E5D0CC] rounded hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-all duration-300 sm:hover:scale-105 active:scale-95 font-semibold text-sm cursor-pointer'
+                        className='flex items-center justify-center gap-2 px-3 sm:px-5 py-2.5 sm:py-2 border border-[#BFACB5] dark:border-[#BFACB5] text-[#172121] dark:text-[#E5D0CC] rounded hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-all duration-300 sm:hover:scale-105 active:scale-95 font-semibold text-xs sm:text-sm cursor-pointer'
                     >
-                        <FaFileDownload size={16} />
-                        Download ({currentResume.label})
+                        <FaFileDownload size={16} className='shrink-0' />
+                        <span className='sm:hidden'>Download</span>
+                        <span className='hidden sm:inline'>Download ({currentResume.label})</span>
                     </button>
                 </div>
             </div>

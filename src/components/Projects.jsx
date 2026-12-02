@@ -1,32 +1,67 @@
 import ProjectCard from './ProjectCard'
 import ProjectCardSkeleton from './ProjectCardSkeleton'
+import ProjectMediaModal from './ProjectMediaModal'
 import CarouselWrapper from './CarouselWrapper'
-import { ProjectName } from '../data/ProjectData'
+import { FullStackProjects, AIProjects } from '../data/ProjectData'
 import { fetchAllProjects } from '../utils/fetchGitHubprojects'
 import { useState, useEffect } from 'react'
 
-function Projects() {
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+let cachedProjectsState = null;
 
-  // Fetch projects from GitHub on component mount
+function Projects() {
+  const [fullStackProjects, setFullStackProjects] = useState(
+    () => cachedProjectsState?.fullStack || []
+  )
+  const [aiProjects, setAiProjects] = useState(
+    () => cachedProjectsState?.ai || []
+  )
+  const [loading, setLoading] = useState(() => !cachedProjectsState)
+  const [error, setError] = useState(null)
+  const [previewProject, setPreviewProject] = useState(null)
+
+  // Fetch projects from GitHub once per session (no repeat skeleton on route navigation)
   useEffect(() => {
+    if (cachedProjectsState) return;
+
+    let cancelled = false;
     async function loadProjects() {
       try {
         setLoading(true)
-        const fetchedProjects = await fetchAllProjects(ProjectName)
-        await new Promise(resolve => (setTimeout(resolve, 1500)))
-        setProjects(fetchedProjects)
+        const [fetchedFullStack, fetchedAI] = await Promise.all([
+          fetchAllProjects(FullStackProjects),
+          fetchAllProjects(AIProjects),
+        ])
+        await new Promise(resolve => (setTimeout(resolve, 1000)))
+        if (cancelled) return;
+        cachedProjectsState = { fullStack: fetchedFullStack, ai: fetchedAI };
+        setFullStackProjects(fetchedFullStack)
+        setAiProjects(fetchedAI)
       } catch (err) {
-        setError(err.message)
+        if (!cancelled) setError(err.message)
       } finally {
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       }
     }
 
     loadProjects()
+    return () => {
+      cancelled = true;
+    };
   }, [])
+
+  const renderProjectCards = (items) =>
+    items.map((project) => (
+      <ProjectCard
+        key={project.id}
+        projectName={project.projectName}
+        description={project.description}
+        link={project.link}
+        github={project.github}
+        tech={project.tech}
+        media={project.media}
+        onPreview={() => setPreviewProject(project)}
+      />
+    ))
 
   // Loading state
   if (loading) {
@@ -35,11 +70,18 @@ function Projects() {
         <div className='mx-auto px-4'>
           <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>PROJECTS</h1>
         </div>
-        <CarouselWrapper itemCount={3} label='projects'>
-          <ProjectCardSkeleton />
-          <ProjectCardSkeleton />
-          <ProjectCardSkeleton />
-        </CarouselWrapper>
+        <div className='flex flex-col gap-y-4'>
+          <CarouselWrapper itemCount={3} label='full-stack projects'>
+            <ProjectCardSkeleton />
+            <ProjectCardSkeleton />
+            <ProjectCardSkeleton />
+          </CarouselWrapper>
+          <CarouselWrapper itemCount={3} label='AI projects'>
+            <ProjectCardSkeleton />
+            <ProjectCardSkeleton />
+            <ProjectCardSkeleton />
+          </CarouselWrapper>
+        </div>
       </div>
     )
   }
@@ -63,18 +105,23 @@ function Projects() {
       <div className='mx-auto px-4'>
         <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>PROJECTS</h1>
       </div>
-      <CarouselWrapper itemCount={projects.length} label='projects'>
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            projectName={project.projectName}
-            description={project.description}
-            link={project.link}
-            github={project.github}
-            tech={project.tech}
-          />
-        ))}
-      </CarouselWrapper>
+
+      <div className='flex flex-col gap-y-4'>
+        <CarouselWrapper itemCount={fullStackProjects.length} label='full-stack projects'>
+          {renderProjectCards(fullStackProjects)}
+        </CarouselWrapper>
+
+        <CarouselWrapper itemCount={aiProjects.length} label='AI projects'>
+          {renderProjectCards(aiProjects)}
+        </CarouselWrapper>
+      </div>
+
+      {previewProject && (
+        <ProjectMediaModal
+          project={previewProject}
+          onClose={() => setPreviewProject(null)}
+        />
+      )}
     </div>
   )
 }

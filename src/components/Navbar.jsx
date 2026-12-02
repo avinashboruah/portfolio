@@ -20,8 +20,8 @@ function Navbar() {
   }
 
   return (
-    <nav className='fixed top-0 left-0 right-0 z-50 flex py-3 justify-center px-4 pointer-events-none text-[#172121] dark:text-[#E5D0CC]'>
-      <div className='flex px-3 max-w-4xl w-full justify-between bg-[#E5D0CC]/85 dark:bg-[#444554]/80 backdrop-blur-lg rounded-sm items-center shadow-lg py-1 pointer-events-auto'>
+    <nav className='fixed top-0 left-0 right-0 z-50 flex py-3 justify-center px-4 sm:px-6 pointer-events-none text-[#172121] dark:text-[#E5D0CC]'>
+      <div className='flex px-3 sm:px-4 max-w-7xl w-full justify-between bg-[#E5D0CC]/85 dark:bg-[#444554]/80 backdrop-blur-lg rounded-sm items-center shadow-lg py-1.5 pointer-events-auto'>
         <div className='shrink-0'>
           <img src='/profilePic.jpeg' className='h-[29px] w-[29px] rounded-full' alt='Avinash Boruah' />
         </div>

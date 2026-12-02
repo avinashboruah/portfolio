@@ -6,7 +6,7 @@ function CertificatesCardSkeleton() {
       <div className='h-4 bg-[#7F7B82] dark:bg-[#E5D0CC] rounded w-3/4 mb-4'></div>
 
       {/* Certificate image skeleton */}
-      <div className='w-full h-40 bg-[#7F7B82] dark:bg-[#E5D0CC] rounded my-2'></div>
+      <div className='w-full h-40 sm:h-48 lg:h-56 bg-[#7F7B82] dark:bg-[#E5D0CC] rounded my-2'></div>
 
       {/* Description skeleton */}
       <div className='space-y-2 mb-2 h-[80px]'>
