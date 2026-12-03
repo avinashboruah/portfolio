@@ -1,6 +1,6 @@
 function ProjectCardSkeleton() {
   return (
-    <div className='w-full sm:w-[calc((100%-16px)/2)] lg:w-[calc((100%-32px)/3)] min-h-[280px] shrink-0 snap-start border border-[#BFACB5] dark:border-[#BFACB5]/40 p-4 flex flex-col rounded-sm animate-pulse'>
+    <div className='w-full sm:w-[calc((100%-16px)/2)] min-h-[280px] shrink-0 snap-start border border-[#BFACB5] dark:border-[#BFACB5]/40 p-4 flex flex-col rounded-sm animate-pulse'>
 
       {/* Project name skeleton */}
       <div className='h-4 bg-[#7F7B82] dark:bg-[#E5D0CC] rounded w-3/4 mb-2'></div>

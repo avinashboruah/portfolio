@@ -32,7 +32,7 @@ function Contact() {
     ]
 
     return (
-        <div className='w-full flex flex-col gap-y-6 my-8'>
+        <section id='contact' className='w-full flex flex-col gap-y-6 my-8 scroll-mt-20'>
             {/* Header */}
             <div className='mx-auto px-4'>
                 <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>GET IN TOUCH</h1>
@@ -76,7 +76,7 @@ function Contact() {
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }
 

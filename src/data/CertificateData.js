@@ -1,29 +1,12 @@
-import galvinusCert from "../assets/certificates/Galvinus.png";
-import aiInternCert from "../assets/certificates/ai-intern.jpg";
 import oraclecert from "../assets/certificates/Oracle.png";
 import genAiCert from "../assets/certificates/gen ai of softeware developers.jpeg";
 import devCert from "../assets/certificates/certificate-100dev.png";
-import webdevCert from "../assets/certificates/web-dev-intern.jpg";
 import ibmcert from "../assets/certificates/IBM_Hackathon.jpg";
 import sihcert from "../assets/certificates/sih.jpg";
 import figmaCert from "../assets/certificates/figma.png";
 import PythonCert from "../assets/certificates/Python.png";
 
 export const CertificateData = [
-    {
-        id: 10,
-        Title: "Galvinus Internship",
-        Image: galvinusCert,
-        description: "Completed a 3-month Software Development internship at Galvinus India Private Limited (March–June 2026), building and shipping production software features.",
-        link: "",
-    },
-    {   
-        id: 1,
-        Title: "AI Internship Certificate",
-        Image: aiInternCert,
-        description: "Worked on an AI-based facial recognition and access control system under the CSE department at NIT Agartala. Completed assigned modules with high reliability.",
-        link: "https://drive.google.com/file/d/1ttW3Uin80Vyiswn-iA4vmtIie2-nnH8y/view?usp=drive_link",
-    },
     {   
         id: 2,
         Title: "Generative AI Professional",
@@ -44,13 +27,6 @@ export const CertificateData = [
         Image: devCert,
         description: "Finished the 0–100 full-stack course covering both frontend and backend fundamentals. Built practical projects that strengthened development workflows.",
         link: "https://drive.google.com/file/d/14k5I3BcttI8XjTiA29FJAbvzQmF0vqTN/view?usp=drive_link",
-    },
-    {   
-        id: 5,
-        Title: "Web Developer Internship",
-        Image: webdevCert,
-        description: "Completed a web development internship at Gratia Technology, writing, testing, and debugging application code while collaborating with senior developers.",
-        link: "https://drive.google.com/file/d/1n1zlElUhTzOkdDKOqUuEafj4Wnh78rpk/view?usp=drive_link",
     },
     {   
         id: 6,
@@ -80,4 +56,4 @@ export const CertificateData = [
         description: "Cleared the HackerRank Python basic skills test, proving core Python proficiency. Demonstrated comfort with syntax, logic, and basic problem-solving patterns.",
         link: "https://drive.google.com/file/d/1-qhIvw-CdvhMu2QjkF8mkMU3KGUFt0E1/view?usp=drive_link",
     },
-]
+];

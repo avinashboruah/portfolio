@@ -107,5 +107,67 @@ export const ProjectMedia = {
             { src: "/projects/sweety/04-reports-monthly-trend.png", label: "Monthly Trend" },
             { src: "/projects/sweety/01-login.png", label: "Sign In" }
         ]
+    },
+    "qualify": {
+        thumbnail: "/projects/qualify/01-landing.png",
+        images: [
+            { src: "/projects/qualify/01-landing.png", label: "Portal Overview" },
+            { src: "/projects/qualify/02-directory.png", label: "Scholarship Directory" }
+        ]
+    },
+    "slate": {
+        thumbnail: "/projects/slate/01-editor.png",
+        images: [
+            { src: "/projects/slate/01-editor.png", label: "Live Pair Session" },
+            { src: "/projects/slate/02-session-lobby.png", label: "Create / Join Lobby" }
+        ]
+    },
+    "pabble": {
+        thumbnail: "/projects/pabble/01-notes.png",
+        images: [
+            { src: "/projects/pabble/01-notes.png", label: "Notes Workspace" },
+            { src: "/projects/pabble/02-editor.png", label: "Markdown Editor" },
+            { src: "/projects/pabble/03-discover.png", label: "Discover Feed" },
+            { src: "/projects/pabble/04-community.png", label: "Community Sign In" },
+            { src: "/projects/pabble/05-settings.png", label: "Settings" }
+        ]
+    },
+    "tinybreak": {
+        thumbnail: "/projects/tinybreak/01-landing.png",
+        images: [
+            { src: "/projects/tinybreak/01-landing.png", label: "Landing Hero" },
+            { src: "/projects/tinybreak/02-games.png", label: "Featured Games & Moods" }
+        ]
+    },
+    "pawsense": {
+        thumbnail: "/projects/pawsense/01-landing.png",
+        images: [
+            { src: "/projects/pawsense/01-landing.png", label: "Landing Hero" },
+            { src: "/projects/pawsense/02-upload.png", label: "Upload Workflow" }
+        ]
+    },
+    "floodsensing_site": {
+        thumbnail: "/projects/floodsensing/01-landing.png",
+        images: [
+            { src: "/projects/floodsensing/01-landing.png", label: "Floodsensing.AI Overview" }
+        ]
+    },
+    "eatomoji": {
+        thumbnail: "/projects/eatomoji/01-landing.png",
+        images: [
+            { src: "/projects/eatomoji/01-landing.png", label: "Mood Matcher Hero" }
+        ]
+    },
+    "minitree": {
+        thumbnail: "/projects/minitree/01-dashboard.png",
+        images: [
+            { src: "/projects/minitree/01-dashboard.png", label: "Links Dashboard" }
+        ]
+    },
+    "image-classification-project": {
+        thumbnail: "/projects/image-classifier/01-classifier.png",
+        images: [
+            { src: "/projects/image-classifier/01-classifier.png", label: "AI Image Classifier" }
+        ]
     }
 };

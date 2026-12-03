@@ -7,6 +7,10 @@
     --font-press:'Press Start 2P', cursive;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* Custom scrollbar for horizontal scroll containers */
 .horizontal-scroll {
   overflow-x: auto;

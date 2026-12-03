@@ -6,8 +6,8 @@ const resumes = {
     fullstack: {
         role: "Full Stack Developer",
         label: "Full Stack",
-        path: "/assets/full stack resume.pdf",
-        filename: "Avinash_Boruah_Full_Stack_Resume.pdf"
+        path: "/assets/full stack resume.png",
+        filename: "Avinash_Boruah_Full_Stack_Resume.png"
     },
     ai: {
         role: "AI Engineer",

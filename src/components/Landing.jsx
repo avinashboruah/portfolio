@@ -3,8 +3,10 @@ import Greetings from './Greetings';
 import Navbar from './Navbar';
 import CurrentProject from './CurrentProject';
 import Projects from './Projects';
+import Experience from './Experience';
 import Certificates from './Certificates';
 import Contact from './Contact';
+import BackToTop from './BackToTop';
 
 function Landing() {
   return (
@@ -18,11 +20,13 @@ function Landing() {
         <div className='pt-6 sm:pt-8'>
           <Projects />
         </div>
+        <Experience />
         <Certificates />
         <Contact />
       </main>
 
       <BottonComp />
+      <BackToTop />
     </div>
   )
 }

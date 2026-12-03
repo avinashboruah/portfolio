@@ -66,42 +66,40 @@ function Projects() {
   // Loading state
   if (loading) {
     return (
-      <div className='w-full flex flex-col gap-y-4'>
+      <section id='projects' className='w-full flex flex-col gap-y-4 scroll-mt-20'>
         <div className='mx-auto px-4'>
           <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>PROJECTS</h1>
         </div>
         <div className='flex flex-col gap-y-4'>
-          <CarouselWrapper itemCount={3} label='full-stack projects'>
-            <ProjectCardSkeleton />
+          <CarouselWrapper itemCount={2} label='full-stack projects'>
             <ProjectCardSkeleton />
             <ProjectCardSkeleton />
           </CarouselWrapper>
-          <CarouselWrapper itemCount={3} label='AI projects'>
-            <ProjectCardSkeleton />
+          <CarouselWrapper itemCount={2} label='AI projects'>
             <ProjectCardSkeleton />
             <ProjectCardSkeleton />
           </CarouselWrapper>
         </div>
-      </div>
+      </section>
     )
   }
 
   // Error state
   if (error) {
     return (
-      <div className='w-full flex flex-col gap-y-4'>
+      <section id='projects' className='w-full flex flex-col gap-y-4 scroll-mt-20'>
         <div className='mx-auto px-4'>
           <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>PROJECTS</h1>
         </div>
         <div className='mx-auto px-4 text-center text-sm text-[#7F7B82] dark:text-[#BFACB5]'>
           Error loading projects: {error}
         </div>
-      </div>
+      </section>
     )
   }
 
   return (
-    <div className='w-full flex flex-col gap-y-4'>
+    <section id='projects' className='w-full flex flex-col gap-y-4 scroll-mt-20'>
       <div className='mx-auto px-4'>
         <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>PROJECTS</h1>
       </div>
@@ -122,7 +120,7 @@ function Projects() {
           onClose={() => setPreviewProject(null)}
         />
       )}
-    </div>
+    </section>
   )
 }
 

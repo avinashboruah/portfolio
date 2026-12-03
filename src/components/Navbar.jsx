@@ -5,6 +5,12 @@ import { DarkThemeContext } from '../context/DarkThemeContext';
 import { FaMoon } from "react-icons/fa";
 import { useSound } from '../context/SoundContext';
 
+const navLinks = [
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Certificates', href: '#certificates' },
+];
+
 function Navbar() {
   const { isDark, setIsDark } = useContext(DarkThemeContext)
   const { playSFX } = useSound()
@@ -19,13 +25,38 @@ function Navbar() {
     }
   }
 
+  const scrollToTop = () => {
+    playSFX('select')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <nav className='fixed top-0 left-0 right-0 z-50 flex py-3 justify-center px-4 sm:px-6 pointer-events-none text-[#172121] dark:text-[#E5D0CC]'>
-      <div className='flex px-3 sm:px-4 max-w-7xl w-full justify-between bg-[#E5D0CC]/85 dark:bg-[#444554]/80 backdrop-blur-lg rounded-sm items-center shadow-lg py-1.5 pointer-events-auto'>
-        <div className='shrink-0'>
+      <div className='flex justify-between md:grid md:grid-cols-[1fr_auto_1fr] px-3 sm:px-4 max-w-7xl w-full bg-[#E5D0CC]/85 dark:bg-[#444554]/80 backdrop-blur-lg rounded-sm items-center shadow-lg py-1.5 pointer-events-auto gap-4'>
+        <button
+          type='button'
+          onClick={scrollToTop}
+          aria-label='Scroll to top'
+          className='shrink-0 justify-self-start cursor-pointer hover:opacity-85 active:scale-95 transition-all'
+        >
           <img src='/profilePic.jpeg' className='h-[29px] w-[29px] rounded-full' alt='Avinash Boruah' />
+        </button>
+
+        {/* Desktop Section Links */}
+        <div className='hidden md:flex justify-self-center items-center gap-6 text-xs font-semibold'>
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => playSFX('select')}
+              className='text-[#172121]/80 dark:text-[#E5D0CC]/80 hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors whitespace-nowrap'
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
-        <div className='flex gap-x-1 md:gap-x-3 items-center'>
+
+        <div className='flex justify-self-end gap-x-1 md:gap-x-3 items-center'>
           <button
             type='button'
             onClick={toggleDarkTheme}

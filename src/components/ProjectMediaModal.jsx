@@ -19,11 +19,11 @@ function ProjectMediaModal({ project, onClose }) {
     return items;
   }, [project]);
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(() => project?.media?.initialIndex ?? 0);
   const [loadedSrc, setLoadedSrc] = useState(null);
 
   useEffect(() => {
-    setActiveIndex(0);
+    setActiveIndex(project?.media?.initialIndex ?? 0);
   }, [project]);
 
   useEffect(() => {
@@ -94,16 +94,18 @@ function ProjectMediaModal({ project, onClose }) {
           </div>
 
           <div className='flex items-center gap-2 shrink-0'>
-            <a
-              href={project.github}
-              target='_blank'
-              rel='noopener noreferrer'
-              onClick={() => playSFX('open')}
-              className='hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#BFACB5] dark:border-[#BFACB5]/40 text-xs font-semibold hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-colors'
-            >
-              <FaGithub size={14} />
-              <span>GitHub</span>
-            </a>
+            {project.github && (
+              <a
+                href={project.github}
+                target='_blank'
+                rel='noopener noreferrer'
+                onClick={() => playSFX('open')}
+                className='hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#BFACB5] dark:border-[#BFACB5]/40 text-xs font-semibold hover:bg-[#BFACB5]/20 dark:hover:bg-[#444554] transition-colors'
+              >
+                <FaGithub size={14} />
+                <span>GitHub</span>
+              </a>
+            )}
 
             <button
               type='button'
