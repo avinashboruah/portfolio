@@ -173,5 +173,11 @@ export const ProjectMedia = {
         images: [
             { src: "/projects/image-classifier/01-classifier.png", label: "AI Image Classifier" }
         ]
+    },
+    "videogen-studio": {
+        thumbnail: "/projects/videogen-studio/01-landing.png",
+        images: [
+            { src: "/projects/videogen-studio/01-landing.png", label: "VideoGen Studio Home" }
+        ]
     }
 };
