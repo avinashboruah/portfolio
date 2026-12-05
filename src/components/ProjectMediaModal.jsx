@@ -53,6 +53,7 @@ function ProjectMediaModal({ project, onClose }) {
   if (!project || mediaItems.length === 0) return null;
 
   const currentItem = mediaItems[activeIndex] || mediaItems[0];
+  const isVideo = /\.(mp4|webm|ogg)$/i.test(currentItem.src);
   const isLoaded = loadedSrc === currentItem.src;
 
   const goTo = (index) => {
@@ -129,15 +130,31 @@ function ProjectMediaModal({ project, onClose }) {
             </div>
           )}
 
-          <img
-            key={currentItem.src}
-            src={currentItem.src}
-            alt={`${project.projectName} — ${currentItem.label}`}
-            onLoad={() => setLoadedSrc(currentItem.src)}
-            className={`max-h-[58vh] w-auto max-w-full object-contain rounded transition-opacity duration-200 ${
-              isLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
+          {isVideo ? (
+            <video
+              key={currentItem.src}
+              src={currentItem.src}
+              controls
+              autoPlay
+              playsInline
+              muted
+              loop
+              onLoadedData={() => setLoadedSrc(currentItem.src)}
+              className={`max-h-[58vh] w-auto max-w-full object-contain rounded transition-opacity duration-200 ${
+                isLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ) : (
+            <img
+              key={currentItem.src}
+              src={currentItem.src}
+              alt={`${project.projectName} — ${currentItem.label}`}
+              onLoad={() => setLoadedSrc(currentItem.src)}
+              className={`max-h-[58vh] w-auto max-w-full object-contain rounded transition-opacity duration-200 ${
+                isLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          )}
 
           {mediaItems.length > 1 && (
             <>

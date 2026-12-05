@@ -12,8 +12,8 @@ const resumes = {
     ai: {
         role: "AI Engineer",
         label: "AI Engineer",
-        path: "/assets/ai engineer resume.pdf",
-        filename: "Avinash_Boruah_AI_Engineer_Resume.pdf"
+        path: "/assets/ai engineer resume.png",
+        filename: "Avinash_Boruah_AI_Engineer_Resume.png"
     }
 }
 

@@ -7,7 +7,7 @@ export const currentProject = {
     github: "https://github.com/axioluma/poiesis-ai.git",
     progressPath: "/poiesis",
     image: "/projects/poiesis/poiesis-hud.png",
-    architectureImage: "",
+    architectureImage: "/projects/poiesis/architecture.png",
     demoMedia: "",
     gallery: [
         { src: "/projects/poiesis/poiesis-hud.png", label: "Desktop HUD" }
@@ -141,6 +141,10 @@ export const ProjectMedia = {
     },
     "pawsense": {
         thumbnail: "/projects/pawsense/01-landing.png",
+        demo: {
+            src: "/projects/pawsense/demo.mp4",
+            label: "App Walkthrough"
+        },
         images: [
             { src: "/projects/pawsense/01-landing.png", label: "Landing Hero" },
             { src: "/projects/pawsense/02-upload.png", label: "Upload Workflow" }
