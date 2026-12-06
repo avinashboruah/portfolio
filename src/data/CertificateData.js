@@ -1,3 +1,4 @@
+import claudeAiFluencyCert from "../assets/certificates/claude-ai-fluency.png";
 import oraclecert from "../assets/certificates/Oracle.png";
 import genAiCert from "../assets/certificates/gen ai of softeware developers.jpeg";
 import devCert from "../assets/certificates/certificate-100dev.png";
@@ -7,6 +8,13 @@ import figmaCert from "../assets/certificates/figma.png";
 import PythonCert from "../assets/certificates/Python.png";
 
 export const CertificateData = [
+    {
+        id: 1,
+        Title: "AI Fluency: Framework and Foundations",
+        Image: claudeAiFluencyCert,
+        description: "Earned the Claude Academy course completion badge for AI Fluency: Framework and Foundations, covering practical AI workflows and responsible human-AI collaboration.",
+        link: "https://academy.claude.com/verify/5caf2e6fe15938051d7e7b4f77fe2b41",
+    },
     {   
         id: 2,
         Title: "Generative AI Professional",

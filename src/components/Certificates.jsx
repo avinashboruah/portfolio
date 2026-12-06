@@ -43,8 +43,7 @@ function Certificates() {
         <div className='mx-auto px-4'>
           <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>Certificates and Courses</h1>
         </div>
-        <CarouselWrapper itemCount={3} label='certificates'>
-          <CertificatesCardSkeleton />
+        <CarouselWrapper itemCount={2} label='certificates'>
           <CertificatesCardSkeleton />
           <CertificatesCardSkeleton />
         </CarouselWrapper>
@@ -57,7 +56,12 @@ function Certificates() {
       <div className='mx-auto px-4'>
         <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>Certificates and Courses</h1>
       </div>
-      <CarouselWrapper itemCount={CertificateData.length} label='certificates'>
+      <CarouselWrapper
+        itemCount={CertificateData.length}
+        label='certificates'
+        loop
+        paused={previewCertificateIndex !== null}
+      >
         {CertificateData.map((Certificate, index) => (
           <CertificatesCard
             key={Certificate.id}

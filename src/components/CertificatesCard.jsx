@@ -13,7 +13,7 @@ function CertificatesCard({ Title, Image, description, link, onPreview }) {
   };
 
   return (
-    <div className='w-full sm:w-[calc((100%-16px)/2)] lg:w-[calc((100%-32px)/3)] min-h-[250px] shrink-0 snap-start border border-[#BFACB5] dark:border-[#BFACB5]/40 text-[#172121] dark:text-[#E5D0CC] p-4 flex flex-col rounded-sm hover:border-[#0F766E]/60 dark:hover:border-[#2DD4BF]/50 hover:shadow-md transition-all duration-300'>
+    <div className='w-full sm:w-[calc((100%-16px)/2)] min-h-[250px] shrink-0 snap-start border border-[#BFACB5] dark:border-[#BFACB5]/40 text-[#172121] dark:text-[#E5D0CC] p-4 flex flex-col rounded-sm hover:border-[#0F766E]/60 dark:hover:border-[#2DD4BF]/50 hover:shadow-md transition-all duration-300'>
 
       <h1 className='font-bold text-sm font-press mb-4 break-words'>{Title}</h1>
 
@@ -21,7 +21,7 @@ function CertificatesCard({ Title, Image, description, link, onPreview }) {
         type='button'
         onClick={handleOpenPreview}
         aria-label={`View ${Title} certificate`}
-        className='relative w-full h-40 sm:h-48 lg:h-56 my-2 overflow-hidden rounded group cursor-pointer text-left'
+        className='relative w-full h-44 sm:h-52 lg:h-60 my-2 overflow-hidden rounded group cursor-pointer text-left'
       >
         {!imageLoaded && (
           <div className='absolute inset-0 bg-[#7F7B82] dark:bg-[#E5D0CC] rounded animate-pulse' />
