@@ -17,7 +17,14 @@ function getLoopStride(el, count) {
   return el.children[count].offsetLeft - el.children[0].offsetLeft;
 }
 
-function CarouselWrapper({ children, itemCount, label, loop = false, paused = false }) {
+function CarouselWrapper({
+  children,
+  itemCount,
+  label,
+  loop = false,
+  autoScroll = false,
+  paused = false,
+}) {
   const scrollRef = useRef(null);
   const floatScrollRef = useRef(0);
   const interactionPauseRef = useRef(false);
@@ -27,19 +34,25 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
-  const isLoopActive = loop && itemCount > 1;
+  const isAutoLoop = autoScroll && itemCount > 1;
 
   const updateScrollButtons = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    if (isLoopActive) {
+    if (isAutoLoop) {
       setCanScrollLeft(true);
       setCanScrollRight(true);
       return;
     }
+    const hasOverflow = el.scrollWidth > el.clientWidth + 4;
+    if (loop) {
+      setCanScrollLeft(hasOverflow);
+      setCanScrollRight(hasOverflow);
+      return;
+    }
     setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, [isLoopActive]);
+  }, [isAutoLoop, loop]);
 
   useEffect(() => {
     updateScrollButtons();
@@ -49,7 +62,7 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
 
   // Continuous seamless auto-scroll loop when enabled
   useEffect(() => {
-    if (!isLoopActive) return;
+    if (!isAutoLoop) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -85,7 +98,7 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
     return () => {
       cancelAnimationFrame(rafId);
     };
-  }, [isLoopActive, itemCount, paused]);
+  }, [isAutoLoop, itemCount, paused]);
 
   useEffect(() => {
     return () => {
@@ -96,7 +109,7 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
 
   const handleTrackScroll = () => {
     const el = scrollRef.current;
-    if (isLoopActive && el) {
+    if (isAutoLoop && el) {
       const stride = getLoopStride(el, itemCount);
       if (stride > 0 && el.scrollLeft >= stride) {
         el.scrollLeft -= stride;
@@ -112,7 +125,17 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
     playSFX('swipe');
     const step = el.clientWidth + 16; // Matches gap-4 (16px) between card groups
 
-    if (!isLoopActive) {
+    if (!isAutoLoop) {
+      if (loop) {
+        if (direction > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+          el.scrollTo({ left: 0, behavior: 'smooth' });
+          return;
+        }
+        if (direction < 0 && el.scrollLeft <= 8) {
+          el.scrollTo({ left: el.scrollWidth - el.clientWidth, behavior: 'smooth' });
+          return;
+        }
+      }
       el.scrollBy({ left: direction * step, behavior: 'smooth' });
       return;
     }
@@ -154,7 +177,7 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
   };
 
   const handlePointerPause = (isPaused) => {
-    if (!isLoopActive) return;
+    if (!isAutoLoop) return;
     interactionPauseRef.current = isPaused;
     if (!isPaused && scrollRef.current) {
       floatScrollRef.current = scrollRef.current.scrollLeft;
@@ -162,13 +185,13 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
   };
 
   const handleTouchStart = () => {
-    if (!isLoopActive) return;
+    if (!isAutoLoop) return;
     if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
     interactionPauseRef.current = true;
   };
 
   const handleTouchEnd = () => {
-    if (!isLoopActive) return;
+    if (!isAutoLoop) return;
     if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
     touchResumeTimerRef.current = setTimeout(() => {
       interactionPauseRef.current = false;
@@ -178,9 +201,9 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
     }, 1200);
   };
 
-  const hasControls = isLoopActive || canScrollLeft || canScrollRight;
-  const leftEnabled = isLoopActive || canScrollLeft;
-  const rightEnabled = isLoopActive || canScrollRight;
+  const hasControls = isAutoLoop || canScrollLeft || canScrollRight;
+  const leftEnabled = isAutoLoop || canScrollLeft;
+  const rightEnabled = isAutoLoop || canScrollRight;
 
   const navButtonClass = (enabled) =>
     `hidden sm:flex shrink-0 w-9 h-9 items-center justify-center rounded border border-[#BFACB5] dark:border-[#BFACB5]/40 transition-all ${
@@ -189,7 +212,7 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
         : 'text-[#172121]/25 dark:text-[#E5D0CC]/25 cursor-not-allowed'
     }`;
 
-  const loopedChildren = isLoopActive
+  const loopedChildren = isAutoLoop
     ? Children.toArray(children).map((child, idx) =>
         isValidElement(child)
           ? cloneElement(child, { key: `loop-${child.key ?? idx}` })
@@ -229,7 +252,7 @@ function CarouselWrapper({ children, itemCount, label, loop = false, paused = fa
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className={`flex-1 min-w-0 flex gap-4 overflow-x-auto py-4 horizontal-scroll ${
-          isLoopActive ? '' : 'scroll-smooth snap-x snap-mandatory'
+          isAutoLoop ? '' : 'scroll-smooth snap-x snap-mandatory'
         }`}
       >
         {children}

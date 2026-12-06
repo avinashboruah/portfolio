@@ -60,6 +60,7 @@ function Certificates() {
         itemCount={CertificateData.length}
         label='certificates'
         loop
+        autoScroll
         paused={previewCertificateIndex !== null}
       >
         {CertificateData.map((Certificate, index) => (

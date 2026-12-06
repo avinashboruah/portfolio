@@ -105,11 +105,11 @@ function Projects() {
       </div>
 
       <div className='flex flex-col gap-y-4'>
-        <CarouselWrapper itemCount={fullStackProjects.length} label='full-stack projects'>
+        <CarouselWrapper itemCount={fullStackProjects.length} label='full-stack projects' loop>
           {renderProjectCards(fullStackProjects)}
         </CarouselWrapper>
 
-        <CarouselWrapper itemCount={aiProjects.length} label='AI projects'>
+        <CarouselWrapper itemCount={aiProjects.length} label='AI projects' loop>
           {renderProjectCards(aiProjects)}
         </CarouselWrapper>
       </div>
