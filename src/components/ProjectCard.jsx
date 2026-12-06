@@ -1,9 +1,76 @@
 import { useState } from "react";
 import { FaGithub } from "react-icons/fa6";
-import { FiPlayCircle, FiMaximize2 } from "react-icons/fi";
+import {
+  FiPlayCircle,
+  FiMaximize2,
+  FiTerminal,
+  FiCpu,
+  FiActivity,
+  FiLayers,
+  FiCode,
+} from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { useSound } from "../context/SoundContext";
 
+const PROJECT_FALLBACK_VISUALS = {
+  backkit: {
+    category: "BACKEND TOOLKIT",
+    tag: "CLI · API",
+    Icon: FiTerminal,
+    nodes: ["Init", "Auth & DB", "REST API"],
+    caption: "$ npx backkit init --stack=node",
+  },
+  "business-ai-chatbot": {
+    category: "AI / RAG ENGINE",
+    tag: "MULTI-TENANT",
+    Icon: FiCpu,
+    nodes: ["Widget", "RAG Index", "LLM Reply"],
+    caption: "POST /api/chat -> Isolated Tenant KB",
+  },
+  "genetic-algorithm-and-ml": {
+    category: "ML RESEARCH",
+    tag: "EVOLUTIONARY ML",
+    Icon: FiActivity,
+    nodes: ["Population", "Selection", "ML Eval"],
+    caption: "Fitness Convergence Optimization",
+  },
+  "recipe-app": {
+    category: "FRONTEND APP",
+    tag: "UI · SEARCH",
+    Icon: FiLayers,
+    nodes: ["Search", "Ingredients", "Steps"],
+    caption: "Interactive Recipe Discovery",
+  },
+  "rps-duel": {
+    category: "BROWSER GAME",
+    tag: "INTERACTIVE",
+    Icon: FiCode,
+    nodes: ["Move", "Matchup", "Score"],
+    caption: "Real-Time Round State Logic",
+  },
+  "currency-converter": {
+    category: "UTILITY APP",
+    tag: "EXCHANGE RATES",
+    Icon: FiCode,
+    nodes: ["Amount", "Live Rate", "Convert"],
+    caption: "Instant Multi-Currency Calculator",
+  },
+};
+
+function getFallbackVisual(projectName, tech) {
+  const key = projectName?.toLowerCase() || "";
+  if (PROJECT_FALLBACK_VISUALS[key]) {
+    return PROJECT_FALLBACK_VISUALS[key];
+  }
+  const defaultNodes = tech?.slice(0, 3);
+  return {
+    category: "PROJECT ARCHITECTURE",
+    tag: tech?.[0] || "CODE",
+    Icon: FiCode,
+    nodes: defaultNodes?.length ? defaultNodes : ["Source", "Logic", "Build"],
+    caption: projectName,
+  };
+}
 
 function ProjectCard({ projectName, description, link, github, tech, media, onPreview }) {
   const { playSFX } = useSound();
@@ -13,6 +80,8 @@ function ProjectCard({ projectName, description, link, github, tech, media, onPr
   const hasLive = Boolean(link && link !== '/not-available');
   const hasDemo = Boolean(media?.demo);
   const mediaCount = (media?.images?.length || 0) + (media?.demo ? 1 : 0);
+  const fallbackVisual = !media?.thumbnail ? getFallbackVisual(projectName, tech) : null;
+  const FallbackIcon = fallbackVisual?.Icon || FiCode;
 
   const handlePreview = () => {
     if (!hasMedia || !onPreview) return;
@@ -25,7 +94,7 @@ function ProjectCard({ projectName, description, link, github, tech, media, onPr
 
       <h1 className='font-bold text-sm font-press mb-2 break-words'>{projectName}</h1>
 
-      {media?.thumbnail && (
+      {media?.thumbnail ? (
         <button
           type="button"
           onClick={handlePreview}
@@ -59,6 +128,48 @@ function ProjectCard({ projectName, description, link, github, tech, media, onPr
             </span>
           </span>
         </button>
+      ) : (
+        <div
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(45, 212, 191, 0.14) 1px, transparent 1px)',
+            backgroundSize: '16px 16px',
+          }}
+          className='relative w-full h-44 sm:h-52 lg:h-60 mb-3 overflow-hidden rounded border border-[#BFACB5]/40 dark:border-[#BFACB5]/30 bg-[#172121] text-[#E5D0CC] p-3.5 sm:p-4 flex flex-col justify-between select-none'
+        >
+          {/* Top Bar */}
+          <div className='flex items-center justify-between gap-2'>
+            <span className='inline-flex items-center gap-1.5 text-[10px] font-mono tracking-wider text-[#2DD4BF]'>
+              <FallbackIcon size={12} className='shrink-0' />
+              <span>{fallbackVisual.category}</span>
+            </span>
+            <span className='px-2 py-0.5 rounded text-[10px] font-mono bg-[#2DD4BF]/10 text-[#2DD4BF] border border-[#2DD4BF]/25'>
+              {fallbackVisual.tag}
+            </span>
+          </div>
+
+          {/* Center Pipeline Visual */}
+          <div className='flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap my-auto'>
+            {fallbackVisual.nodes.map((node, idx) => (
+              <div key={node} className='flex items-center gap-1.5 sm:gap-2'>
+                <span className='px-2.5 py-1 rounded-sm text-[11px] font-mono font-semibold bg-[#444554]/55 text-[#E5D0CC] border border-[#BFACB5]/30 shadow-xs'>
+                  {node}
+                </span>
+                {idx < fallbackVisual.nodes.length - 1 && (
+                  <span className='text-[#2DD4BF] text-xs font-mono'>&rarr;</span>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Signature */}
+          <div className='flex items-center justify-between gap-2 pt-2 border-t border-[#BFACB5]/20'>
+            <span className='text-[11px] font-mono text-[#E5D0CC]/75 truncate'>
+              {fallbackVisual.caption}
+            </span>
+          </div>
+        </div>
       )}
 
       <p className='text-xs line-clamp-3 text-[#172121]/75 dark:text-white/60 mb-3'>

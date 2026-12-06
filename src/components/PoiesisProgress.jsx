@@ -26,13 +26,14 @@ function PoiesisProgress() {
     currentProject.demoMedia &&
     /\.(mp4|webm|ogg)$/i.test(currentProject.demoMedia);
 
-  const openImageModal = (title, items) => {
+  const openImageModal = (title, items, initialIndex = 0) => {
     if (!items || items.length === 0) return;
     playSFX('open');
     setPreviewData({
       projectName: title,
       github: currentProject.github,
       media: {
+        initialIndex,
         images: items,
       },
     });
@@ -209,7 +210,7 @@ function PoiesisProgress() {
                   <button
                     key={idx}
                     type='button'
-                    onClick={() => openImageModal(`${currentProject.name} — ${img.label}`, galleryItems)}
+                    onClick={() => openImageModal(currentProject.name, galleryItems, idx)}
                     className='group relative w-full aspect-video rounded-sm overflow-hidden border border-[#BFACB5]/50 dark:border-[#BFACB5]/40 bg-[#172121]/40 cursor-pointer text-left shadow-sm hover:border-[#0F766E]/70 dark:hover:border-[#2DD4BF]/60 transition-all'
                   >
                     <img
@@ -224,19 +225,21 @@ function PoiesisProgress() {
                 ))}
 
                 {/* Space for additional screenshot */}
-                <div className='relative w-full aspect-video rounded-sm overflow-hidden border border-dashed border-[#BFACB5]/60 dark:border-[#BFACB5]/40 bg-[#BFACB5]/10 dark:bg-[#172121]/40 flex items-center justify-center'>
-                  <div className='flex flex-col items-center justify-center gap-2 p-4 text-center'>
-                    <div className='p-2.5 rounded-full bg-[#0F766E]/10 dark:bg-[#2DD4BF]/10 border border-[#0F766E]/25 dark:border-[#2DD4BF]/25 text-[#0F766E] dark:text-[#2DD4BF]'>
-                      <FiImage size={20} />
+                {galleryItems.length < 2 && (
+                  <div className='relative w-full aspect-video rounded-sm overflow-hidden border border-dashed border-[#BFACB5]/60 dark:border-[#BFACB5]/40 bg-[#BFACB5]/10 dark:bg-[#172121]/40 flex items-center justify-center'>
+                    <div className='flex flex-col items-center justify-center gap-2 p-4 text-center'>
+                      <div className='p-2.5 rounded-full bg-[#0F766E]/10 dark:bg-[#2DD4BF]/10 border border-[#0F766E]/25 dark:border-[#2DD4BF]/25 text-[#0F766E] dark:text-[#2DD4BF]'>
+                        <FiImage size={20} />
+                      </div>
+                      <span className='text-xs font-mono font-semibold text-[#172121]/75 dark:text-[#E5D0CC]/75'>
+                        More Screenshots
+                      </span>
+                      <span className='text-[11px] text-[#172121]/50 dark:text-[#E5D0CC]/50'>
+                        Space reserved for additional UI &amp; voice flow captures
+                      </span>
                     </div>
-                    <span className='text-xs font-mono font-semibold text-[#172121]/75 dark:text-[#E5D0CC]/75'>
-                      More Screenshots
-                    </span>
-                    <span className='text-[11px] text-[#172121]/50 dark:text-[#E5D0CC]/50'>
-                      Space reserved for additional UI &amp; voice flow captures
-                    </span>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </div>

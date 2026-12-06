@@ -10,7 +10,8 @@ export const currentProject = {
     architectureImage: "/projects/poiesis/architecture.png",
     demoMedia: "",
     gallery: [
-        { src: "/projects/poiesis/poiesis-hud.png", label: "Desktop HUD" }
+        { src: "/projects/poiesis/poiesis-hud.png", label: "Desktop HUD" },
+        { src: "/projects/poiesis/agent-roster.png", label: "Agent Roster" }
     ]
 };
 
