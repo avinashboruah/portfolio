@@ -8,7 +8,7 @@ export const currentProject = {
     progressPath: "/poiesis",
     image: "/projects/poiesis/poiesis-hud.png",
     architectureImage: "/projects/poiesis/architecture.png",
-    demoMedia: "",
+    demoMedia: "/projects/poiesis/poiesis_demo.mp4",
     gallery: [
         { src: "/projects/poiesis/poiesis-hud.png", label: "Desktop HUD" },
         { src: "/projects/poiesis/agent-roster.png", label: "Agent Roster" }

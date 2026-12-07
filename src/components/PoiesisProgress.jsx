@@ -178,7 +178,7 @@ function PoiesisProgress() {
                         src={currentProject.demoMedia}
                         controls
                         playsInline
-                        muted
+                        preload='metadata'
                         className='w-full h-full object-contain'
                       />
                     ) : (
