@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FiMaximize2 } from 'react-icons/fi';
 import { useSound } from '../context/SoundContext';
 
-function CertificatesCard({ Title, Image, description, link, onPreview }) {
+function CertificatesCard({ Title, Image, isBadge, description, link, onPreview }) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const { playSFX } = useSound();
 
@@ -21,7 +21,9 @@ function CertificatesCard({ Title, Image, description, link, onPreview }) {
         type='button'
         onClick={handleOpenPreview}
         aria-label={`View ${Title} certificate`}
-        className='relative w-full h-44 sm:h-52 lg:h-60 my-2 overflow-hidden rounded group cursor-pointer text-left'
+        className={`relative w-full h-44 sm:h-52 lg:h-60 my-2 overflow-hidden rounded group cursor-pointer text-left ${
+          isBadge ? 'bg-[#172121]/10 dark:bg-[#172121]/40 p-2' : ''
+        }`}
       >
         {!imageLoaded && (
           <div className='absolute inset-0 bg-[#7F7B82] dark:bg-[#E5D0CC] rounded animate-pulse' />
@@ -30,7 +32,9 @@ function CertificatesCard({ Title, Image, description, link, onPreview }) {
           src={Image}
           alt={Title}
           onLoad={() => setImageLoaded(true)}
-          className={`w-full h-full object-cover rounded transition-all duration-300 group-hover:scale-105 ${
+          className={`w-full h-full rounded transition-all duration-300 group-hover:scale-105 ${
+            isBadge ? 'object-contain' : 'object-cover'
+          } ${
             imageLoaded ? 'opacity-100' : 'opacity-0'
           }`}
         />

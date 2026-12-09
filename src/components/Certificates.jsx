@@ -25,7 +25,7 @@ function Certificates() {
   const certificatePreviewProject =
     previewCertificateIndex !== null
       ? {
-          projectName: 'Certificates & Credentials',
+          projectName: 'Certificates & Badges',
           media: {
             initialIndex: previewCertificateIndex,
             images: CertificateData.map((cert) => ({
@@ -41,7 +41,7 @@ function Certificates() {
     return (
       <section id='certificates' className='w-full flex flex-col gap-y-4 my-6 scroll-mt-20'>
         <div className='mx-auto px-4'>
-          <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>Certificates and Courses</h1>
+          <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>Certificates &amp; Badges</h1>
         </div>
         <CarouselWrapper itemCount={2} label='certificates'>
           <CertificatesCardSkeleton />
@@ -54,7 +54,7 @@ function Certificates() {
   return (
     <section id='certificates' className='w-full flex flex-col gap-y-4 my-6 scroll-mt-20'>
       <div className='mx-auto px-4'>
-        <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>Certificates and Courses</h1>
+        <h1 className='font-press text-[#0F766E] dark:text-[#2DD4BF] text-center text-sm sm:text-base'>Certificates &amp; Badges</h1>
       </div>
       <CarouselWrapper
         itemCount={CertificateData.length}
@@ -68,6 +68,7 @@ function Certificates() {
             key={Certificate.id}
             Title={Certificate.Title}
             Image={Certificate.Image}
+            isBadge={Certificate.isBadge}
             description={Certificate.description}
             link={Certificate.link}
             onPreview={() => setPreviewCertificateIndex(index)}

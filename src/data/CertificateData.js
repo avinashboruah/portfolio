@@ -1,3 +1,4 @@
+import openaiAiFoundationsBadge from "../assets/certificates/openai-ai-foundations.png";
 import claudeAiFluencyCert from "../assets/certificates/claude-ai-fluency.png";
 import oraclecert from "../assets/certificates/Oracle.png";
 import genAiCert from "../assets/certificates/gen ai of softeware developers.jpeg";
@@ -8,6 +9,14 @@ import figmaCert from "../assets/certificates/figma.png";
 import PythonCert from "../assets/certificates/Python.png";
 
 export const CertificateData = [
+    {
+        id: 10,
+        Title: "OpenAI Academy: AI Foundations",
+        Image: openaiAiFoundationsBadge,
+        isBadge: true,
+        description: "Earned the OpenAI Academy AI Foundations badge demonstrating core proficiency in generative AI concepts, effective prompting, and practical AI workflows.",
+        link: "",
+    },
     {
         id: 1,
         Title: "AI Fluency: Framework and Foundations",
